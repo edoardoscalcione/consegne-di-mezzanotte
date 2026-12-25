@@ -78,7 +78,7 @@ input::placeholder{color:#75606b}
 #game{display:grid;gap:9px;padding-top:10px}
 #top{display:flex;align-items:center;gap:10px}
 #clock{font:400 32px/1 "Berkshire Swash",Georgia,serif;color:var(--gold)}
-#ev{flex:1;font-size:14px;line-height:1.25}#ev b{display:block;font-size:15px}#ev span{color:var(--soft)}
+#ev{flex:1;font-size:14px;line-height:1.25}#ev b{display:block;font-size:17px}#ev b.sp{color:var(--gold)}#ev span{display:block}#ev .w{color:var(--ink)}#ev span{color:var(--soft)}
 #r2{width:46px;padding:0;font-size:20px}
 #sc{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
 #sc div{border-radius:10px;padding:4px 8px;background:var(--c);color:#fff;opacity:.72;font-size:13px;line-height:1.2}
@@ -90,10 +90,9 @@ input::placeholder{color:#75606b}
 #bw{position:relative}#bw.boom #bd{animation:shake .5s}
 @keyframes shake{20%{transform:translate(-7px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,3px)}}
 #fx{position:absolute;inset:auto 6% 50%;transform:translateY(50%);background:#fff;color:#36101a;border:5px solid #e0315f;border-radius:18px;padding:14px;text-align:center;pointer-events:none;box-shadow:0 8px 0 #36101a55;animation:pop .25s}
-.ch{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}.ch i{font-style:normal;font-weight:800;font-size:13px;line-height:1;padding:4px 7px;border-radius:7px;background:#0005}.ch i.on{background:var(--gold);color:#36101a}
 #card{position:absolute;inset:5% 5% auto;background:var(--deep);border:4px solid var(--gold);border-radius:18px;padding:14px;text-align:center;pointer-events:none;animation:in .25s}
 @keyframes in{from{transform:scale(.7)}}
-#card b{display:block;font:400 32px/1.1 "Berkshire Swash",Georgia,serif;color:var(--gold)}#card small{font-size:14px}#card p{margin:4px 0 10px}#card .ch{justify-content:center}#card .ch i{font-size:16px;padding:7px 10px;background:#fff2}#card .ch i.on{background:var(--gold)}
+#card b{display:block;font:400 32px/1.1 "Berkshire Swash",Georgia,serif;color:var(--gold)}#card small{font-size:14px}#card p{margin:8px 0 4px;font-size:20px;line-height:1.25;font-weight:800}
 #card:not([hidden])~#fx{inset:80% 3% auto;transform:none;animation:in .25s;z-index:2;padding:8px}#card:not([hidden])~#fx b{font-size:24px}
 #spl{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:16px}#spl svg{position:absolute;width:36%;animation:melt 1.4s forwards}
 @keyframes melt{0%{transform:scale(.2)}12%{transform:scale(1.1)}60%{opacity:1}100%{opacity:0;transform:translateY(24px)}}
@@ -126,7 +125,7 @@ input::placeholder{color:#75606b}
 <main id="game" hidden>
 <div id="top"><div id="clock"></div><div id="ev"></div><button id="r2" aria-label="Regole e menu">?</button></div>
 <div id="sc"></div>
-<div id="bw"><svg id="bd" viewBox="0 0 700 700" aria-label="Tabellone"><g id="ground"></g><g id="things"></g><g id="sleds"></g><g id="hits"></g></svg><div id="spl"></div><div id="card" aria-live="polite" hidden><small></small><b></b><p></p><div class="ch"></div></div><div id="fx" aria-live="assertive" hidden><b></b><span></span></div></div>
+<div id="bw"><svg id="bd" viewBox="0 0 700 700" aria-label="Tabellone"><g id="ground"></g><g id="things"></g><g id="sleds"></g><g id="hits"></g></svg><div id="spl"></div><div id="card" aria-live="polite" hidden><small></small><b></b><p></p></div><div id="fx" aria-live="assertive" hidden><b></b><span></span></div></div>
 <section id="pan"><div id="tm" role="timer"><i></i><b></b></div><div class="row"><span id="who"></span><span id="pips"></span></div>
 <div class="row" id="car"><div id="cargo"></div><div id="set4" role="group" aria-label="Consegne fatte"></div></div>
 <p id="msg" aria-live="polite"></p>
@@ -151,13 +150,11 @@ dialog ul{padding-left:20px;margin:12px 0;display:grid;gap:8px}
 #guide .alt{background:none;color:#8c0b2f;margin-top:4px}
 </style>
 <dialog id="guide"><h2>Il gioco in un minuto</h2><ol>
-<li><svg viewBox="0 0 80 60" style="color:#c9243b" aria-hidden="true"><use href="#sl"/></svg><span><b>Muoviti</b>Hai poche azioni e pochi secondi. Tocca una casella evidenziata: il numero è quanto costa.</span></li>
-<li><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#t0"/></svg><span><b>Carica</b>Fermati su un magazzino, le caselle bordeaux a metà dei lati, e premi Carica. 1 azione a giocattolo, massimo 3.</span></li>
-<li><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="38" width="68" height="53" rx="3" fill="#e98a5b"/><path d="M7 44 50 7l43 37-6 6-37-30-37 30z" fill="#fff" stroke="#9fb4c8" stroke-width="3"/><circle cx="44" cy="64" r="25" fill="#fff3d6"/><use href="#t0" x="23" y="43" width="42" height="42"/><circle cx="81" cy="77" r="18" fill="#36101a"/><text x="81" y="86" text-anchor="middle" fill="#fff" style="font:800 26px Nunito,sans-serif">5</text></svg><span><b>Consegna</b>Passa sulla casa con lo stesso disegno e prendi i punti scritti. Tipi diversi: +2 al terzo, +4 al quarto.</span></li>
-<li><svg viewBox="0 0 60 60" style="color:#2359b8" aria-hidden="true"><use href="#lu"/></svg><span><b>Accendi luminarie</b>Gratis, dove finisci il turno se la casella è vuota. Tu ci passi senza spendere, gli altri ti danno 1 punto.</span></li>
-<li><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#qm"/></svg><span><b>Rischia</b>I pacchi col ? nascondono premi o guai. Sotto la neve ci sono petardi, e quando una linea diventa rossa spostati: arriva la valanga.</span></li>
-<li><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="22" fill="#eef3f8" stroke="#9fb4c8" stroke-width="3"/><path d="M18 34q10 12 24 2" fill="none" stroke="#c2d2e2" stroke-width="5" stroke-linecap="round"/></svg><span><b>Fuori turno</b>Prepara la prossima mossa toccando le caselle, e tira palle di neve a chi gioca per rubargli secondi.</span></li>
-</ol><p><b>A mezzanotte vince chi ha più punti.</b></p>
+<li><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#t0"/></svg><span><b>1. Carica</b>Vai a un magazzino, le caselle bordeaux ai lati, e premi Carica.</span></li>
+<li><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="38" width="68" height="53" rx="3" fill="#e98a5b"/><path d="M7 44 50 7l43 37-6 6-37-30-37 30z" fill="#fff" stroke="#9fb4c8" stroke-width="3"/><circle cx="44" cy="64" r="25" fill="#fff3d6"/><use href="#t0" x="23" y="43" width="42" height="42"/><circle cx="81" cy="77" r="18" fill="#36101a"/><text x="81" y="86" text-anchor="middle" fill="#fff" style="font:800 26px Nunito,sans-serif">5</text></svg><span><b>2. Consegna</b>Porta il giocattolo alla casa con lo stesso disegno. Il numero sono i punti.</span></li>
+<li><svg viewBox="0 0 80 60" style="color:#c9243b" aria-hidden="true"><use href="#sl"/></svg><span><b>3. Gestisci le azioni</b>Ogni passo e ogni carico costano 1 azione. Ne hai 4 a turno, a tempo.</span></li>
+<li><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#qm"/></svg><span><b>4. Occhio alle sorprese</b>I pacchi col ? nascondono premi o guai. Se una linea diventa rossa, spostati: arriva la valanga.</span></li>
+</ol><p><b>A mezzanotte vince chi ha più punti.</b> Il resto lo scoprite giocando.</p>
 <button class="go" id="gc">Giochiamo</button><button class="alt" id="gr">Leggi le regole complete</button></dialog>
 <style>
 .rl{background:var(--deep);border-radius:12px;padding:10px 12px;display:grid;gap:8px;font-size:15px}.rl button{background:var(--bg)}
@@ -167,19 +164,18 @@ dialog ul{padding-left:20px;margin:12px 0;display:grid;gap:8px}
 </style>
 <dialog id="opt"><h2>Regole della partita</h2><div id="ob"></div><button class="go" id="od">Fatto</button></dialog>
 <dialog id="rules"><h2>Come si gioca</h2><p id="rs"></p><ul>
-<li><b>Il tempo.</b> Di norma ogni turno ha i secondi contati. Quando finiscono, il turno si chiude da solo. Alcuni eventi dimezzano il tempo, lo riducono a un terzo o lo raddoppiano. Il tempo si ferma mentre leggi un imprevisto, e dal menu si può mettere in pausa.</li>
+<li><b>Il tempo.</b> Di norma ogni turno ha i secondi contati. Quando finiscono, il turno si chiude da solo, e anche quando non hai più niente da fare. Il tempo si ferma mentre leggi un imprevisto, e dal menu si può mettere in pausa.</li>
 <li><b>Il turno.</b> Di norma hai 4 azioni. Muoverti di una casella costa 1: tocca una casella evidenziata, il numero dice quante azioni servono. L'albero al centro non si attraversa.</li>
 <li><b>Carica.</b> Fermati su uno dei 4 magazzini ai lati: ogni giocattolo costa 1 azione. Sulla slitta ce ne stanno 3.</li>
 <li><b>Consegna.</b> Passa su una casa che vuole un giocattolo che hai: la consegna è automatica e gratuita, e vale i punti scritti sulla casa. Le case nuove compaiono a fine turno.</li>
-<li><b>Collezione.</b> Consegna tipi diversi di giocattolo: al terzo prendi 2 punti in più, al quarto altri 4. Poi la collezione ricomincia.</li>
+<li><b>Collezione</b> (se attivata). Consegna tipi diversi di giocattolo: al terzo prendi 2 punti in più, al quarto altri 4. Poi la collezione ricomincia.</li>
 <li><b>Luminarie.</b> Se finisci il turno su una casella vuota, lì si accende gratis una tua stella (6 a testa in 4, meno se siete di più). Se non la vuoi, tocca il pulsante Luminaria prima di chiudere. Niente stelle su case e magazzini. Da lì in poi tu ci entri gratis. Gli altri pagano come sempre e regalano 1 punto a te.</li>
-<li><b>Fuori turno: prepara la mossa.</b> Tocca le caselle una dopo l'altra e, se vuoi, "Poi carica". Al tuo turno la slitta parte da sola, anche se ti resta pochissimo tempo. Se nel frattempo la strada cambia, il piano può saltare.</li>
+<li><b>Fuori turno: prepara la mossa</b> (se attivata). Tocca le caselle una dopo l'altra e, se vuoi, "Poi carica". Al tuo turno la slitta parte da sola, anche se ti resta pochissimo tempo. Se nel frattempo la strada cambia, il piano può saltare.</li>
 <li><b>Fuori turno: palle di neve.</b> Di norma ne hai 1 per giro. La tiri a chi sta giocando e gli togli 2 secondi, ma non si scende mai sotto i 2 secondi. Valgono solo se ognuno gioca dal suo telefono.</li>
 <li><b>Pacchi misteriosi.</b> Passaci sopra e si aprono: cioccolata, punti, un folletto ladro, uno scambio di posto... o un petardo. Conviene spesso, non sempre.</li>
 <li><b>Petardi nascosti.</b> Ce ne sono di norma 3 sotto la neve, e nessuno sa dove. Se ne pesti uno voli via e perdi 1 azione.</li>
 <li><b>Valanga.</b> Ogni tanto una riga o colonna diventa rossa. Il numero dice quanti turni mancano: tutti ne hanno uno per spostarsi, poi cade. Chi è sulla linea perde un giocattolo e scivola al bordo. Le luminarie travolte tornano al proprietario e le case spariscono.</li>
-<li><b>Le regole del giro.</b> A ogni giro si apre una scheda con azioni, tempo e palle di neve. In giallo c'è quello che cambia, e resta sempre scritto in alto.</li>
-<li><b>La notte.</b> Ogni mezz'ora cambia l'evento. In alto vedi anche il prossimo, così puoi prepararti.</li>
+<li><b>Eventi speciali.</b> Ogni tanto un giro cambia una sola regola. Una scheda dice quale e resta scritta in alto in giallo. Negli altri giri le regole sono sempre le stesse.</li>
 <li><b>Gran finale.</b> Nell'ultimo giro ogni consegna vale il doppio: conviene arrivarci con la slitta carica.</li>
 <li><b>Fine.</b> A mezzanotte vince chi ha più punti. In parità vince chi ha fatto più consegne.</li>
 <li>Le mosse non si annullano: se sbagli, fa parte del gioco.</li></ul>
@@ -203,7 +199,7 @@ const $=i=>document.getElementById(i),N=7,TREE=24,DEP=[3,27,45,21],START=[0,6,48
 const COL=['#c9243b','#1d7a4c','#2359b8','#b85a00','#6d3bb0','#0b7285','#c2187a','#4a5262'],CN=['Rosso','Verde','Blu','Arancio','Viola','Turchese','Fucsia','Grigio'],CF=['rossa','verde','blu','arancio','viola','turchese','fucsia','grigia'];
 const TN=['orsetto','trenino','libro','bastoncino'];
 const EV={
- quiete:['Notte tranquilla','Regole normali: godetevela finché dura.'],
+ quiete:['Giro normale','Regole normali.'],
  vento:['Vento in poppa','Le slitte volano: 1 azione in più.',{a:1}],
  neve:['Neve fitta','Si affonda: 1 azione in meno.',{a:-1}],
  cometa:['Stella cometa','Porta fortuna: ogni consegna vale 2 punti in più.',{x:'Consegne +2'}],
@@ -219,25 +215,27 @@ const EV={
 const POOL={a:['vento','neve','cometa','aperti','festa'],t:['corsa','lampo','lento'],n:['battaglia','ghiaccio','tregua']};
 /* regole scelte prima di iniziare: chiave, nome, valori, predefinito, nota */
 const OPT=[
- ['sec','Tempo a turno',[[0,'Senza limite'],[10,'10 s'],[15,'15 s'],[20,'20 s'],[30,'30 s']],15,'Senza limite spegne anche palle di neve ed eventi sul tempo.'],
+ ['sec','Tempo a turno',[[-1,'Automatico'],[15,'15 s'],[20,'20 s'],[30,'30 s'],[45,'45 s'],[60,'60 s'],[0,'Senza limite']],-1,'Automatico: 40 secondi in 2, 35 in 3, 30 in 4, 25 se siete di più. Senza limite spegne anche le palle di neve.'],
  ['R','Giri',[[4,'4'],[6,'6'],[8,'8'],[10,'10'],[12,'12']],8],
  ['act','Azioni a turno',[[3,'3'],[4,'4'],[5,'5'],[6,'6']],4],
  ['b','Palle di neve a giro',[[0,'Nessuna'],[1,'1'],[2,'2'],[3,'3']],1,'Solo se ognuno gioca dal suo telefono.'],
  ['d','Secondi tolti da una palla',[[1,'1'],[2,'2'],[3,'3'],[5,'5']],2],
- ['pr','Preparare la mossa fuori turno',[[1,'Sì'],[0,'No']],1],
+ ['pr','Preparare la mossa fuori turno',[[1,'Sì'],[0,'No']],0],
  ['lu','Luminarie',[[0,'Nessuna'],[.5,'Poche'],[1,'Normali']],1],
  ['q','Pacchi misteriosi',[[0,'Nessuno'],[.5,'Pochi'],[1,'Normali'],[1.5,'Tanti']],1],
  ['m','Petardi nascosti',[[0,'Nessuno'],[1,'1'],[3,'3'],[5,'5']],3],
+ ['ev','Eventi speciali',[[0,'Mai'],[1,'Ogni tanto'],[2,'A ogni giro']],1,'Un evento cambia una sola regola per un giro. Ogni tanto: uno ogni tre giri.'],
  ['va','Valanghe',[[0,'Mai'],[1,'Rare'],[2,'Normali']],2],
- ['co','Collezione',[[0,'No'],[1,'+2 e +4'],[2,'+4 e +8']],1,'Punti extra al terzo e al quarto tipo diverso.'],
+ ['co','Collezione',[[0,'No'],[1,'+2 e +4'],[2,'+4 e +8']],0,'Punti extra al terzo e al quarto tipo diverso.'],
  ['fin','Gran finale',[[1,'Sì'],[0,'No']],1,'Consegne doppie nell\'ultimo giro.']];
-const PRE=[['Semplice',{sec:20,b:0,pr:0,q:.5,m:0,va:0,no:[...POOL.a,...POOL.t,...POOL.n]}],['Completo',{}],['Caos',{sec:10,b:2,d:3,q:1.5,m:5,va:2}]];
-const fixo=o=>{const v={};o=o||{};OPT.forEach(([k,,l,d])=>v[k]=l.some(z=>z[0]===o[k])?o[k]:d);const all=[...POOL.a,...POOL.t,...POOL.n];v.no=Array.isArray(o.no)?all.filter(e=>o.no.includes(e)):[];return v};
-const snowy=o=>o.b>0&&o.sec>0,said=(o,k)=>OPT.find(z=>z[0]==k)[2].find(z=>z[0]===o[k])[1];
+const OFF=['neve',...POOL.t,...POOL.n];
+const PRE=[['Semplice',{b:0,q:.5,m:0,va:0,ev:0,fin:0}],['Classico',{}],['Completo',{pr:1,co:1,ev:2,no:[]}],['Caos',{sec:15,b:2,d:3,pr:1,co:1,q:1.5,m:5,ev:2,no:[]}]].map(p=>[p[0],{v:2,...p[1]}]);
+const fixo=o=>{const v={v:2};if(!o||o.v!==2)o={};OPT.forEach(([k,,l,d])=>v[k]=l.some(z=>z[0]===o[k])?o[k]:d);const all=[...POOL.a,...POOL.t,...POOL.n];v.no=all.filter(e=>(Array.isArray(o.no)?o.no:OFF).includes(e));return v};
+const snowy=o=>o.b>0&&o.sec!==0,said=(o,k)=>OPT.find(z=>z[0]==k)[2].find(z=>z[0]===o[k])[1];
 const summary=(o,n)=>{const off=[];if(n&&!snowy(o))off.push('palle di neve');if(!o.lu)off.push('luminarie');if(!o.q)off.push('pacchi');if(!o.m)off.push('petardi');if(!o.va)off.push('valanghe');if(!o.co)off.push('collezione');if(!o.fin)off.push('gran finale');if(n&&!o.pr)off.push('mossa preparata');
  const e=pools(o,n);let c=0;for(const k in e)c+=e[k].length;
- return`${o.sec?o.sec+' secondi a turno':'Senza limite di tempo'}, ${o.R} giri, ${o.act} azioni${n&&snowy(o)?`, ${o.b} ${o.b==1?'palla':'palle'} di neve (-${o.d} s)`:''}. ${c?`Eventi possibili: ${c}`:'Nessun evento'}.${off.length?' Spenti: '+off.join(', ')+'.':''}`};
-const pools=(o,n)=>{const on=l=>l.filter(e=>!o.no.includes(e)&&(e!='festa'||o.lu)),p={a:on(POOL.a),t:o.sec?on(POOL.t):[],n:n&&snowy(o)?on(POOL.n):[]};for(const k in p)if(!p[k].length)delete p[k];return p};
+ return`${o.sec<0?'Tempo automatico':o.sec?o.sec+' secondi a turno':'Senza limite di tempo'}, ${o.R} giri, ${o.act} azioni${n&&snowy(o)?`, ${o.b} ${o.b==1?'palla':'palle'} di neve (-${o.d} s)`:''}. ${c?o.ev==1?'Un evento ogni tre giri':'Un evento a ogni giro':'Nessun evento'}.${off.length?' Spenti: '+off.join(', ')+'.':''}`};
+const pools=(o,n)=>{const on=l=>l.filter(e=>!o.no.includes(e)&&(e!='festa'||o.lu)),p={a:on(POOL.a),t:o.sec?on(POOL.t):[],n:n&&snowy(o)?on(POOL.n):[]};for(const k in p)if(!p[k].length||!o.ev)delete p[k];return p};
 const worth=h=>ev()=='finale'?h.v*2:h.v+(ev()=='cometa'?2:0);
 /* collezione: +2 al terzo tipo diverso, +4 al quarto, poi si ricomincia */
 const bonus=d=>{const m=Math.min(...d);return S.o.co*(m*6+(d.filter(n=>n>m).length>2?2:0))};
@@ -302,14 +300,17 @@ async function beat(){const k=seat();if(!net||!db||k<0||document.hidden)return;
  try{if(seats[k].away)await seatSet(k,{away:false});await db.doc('seen/'+k).set({n:++beatN,t:Date.now()})}catch(e){}}
 /* orologio: ogni telefono conta da sé, chiude il turno quello di chi gioca */
 let rem=0,turn='',lastT=Date.now(),ready=true,paused='';
-const secs=()=>S.o.sec?Math.max(5,Math.round(S.o.sec*rule(ev()).t)):0;
+const baseSec=()=>S.o.sec<0?{2:40,3:35,4:30}[S.P.length]||25:S.o.sec;
+const secs=()=>S.o.sec?Math.max(5,Math.round(baseSec()*rule(ev()).t)):0;
 const live=()=>mine()&&ready&&!paused&&!S.over&&$('card').hidden;
 const alone=()=>net&&!S.P.some(p=>p.k!=seat()&&!gone(p)&&here(p.k));
 let round='',cardT=0;
 function sync(){const k=S.gid+S.r+'-'+S.cur;if(k===turn)return;if(turn&&!turn.startsWith(S.gid))plan=[];turn=k;for(const h in hits)delete hits[h];
- const g=S.gid+S.r;if(g!==round&&!S.over){round=g;const q=$('card');q.children[0].textContent=`Giro ${S.r+1} di ${S.R}`;q.children[1].textContent=EV[ev()][0];q.children[2].textContent=EV[ev()][1];q.children[3].innerHTML=chips();q.hidden=true;void q.offsetWidth;q.hidden=false;clearTimeout(cardT);cardT=setTimeout(()=>{q.hidden=true;if(S&&!$('game').hidden)draw()},3000)}
+ const g=S.gid+S.r;if(g!==round&&!S.over){round=g;const q=$('card');q.children[0].textContent='Solo per questo giro';q.children[1].textContent=EV[ev()][0];q.children[2].textContent=EV[ev()][1];q.hidden=true;clearTimeout(cardT);if(ev()!='quiete'){void q.offsetWidth;q.hidden=false;cardT=setTimeout(()=>{q.hidden=true;if(S&&!$('game').hidden)draw()},4500)}}
  rem=secs()*1000;ready=net;applyHits();if(net&&mine()&&!S.over)try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
 function setPause(by){paused=by;if(net)db.doc('live/pause').set({by}).catch(()=>{})}
+let idle=0;
+function done(stop,dt){if(stop||busy||running||!live()||S.act>0||canLoad()||Object.keys(paths()).length){idle=0;return false}idle+=dt;if(idle<1600)return false;idle=0;endTurn(true,true);return true}
 function tick(){
  const now=Date.now(),dt=Math.min(now-lastT,1000);lastT=now;
  if(!S||$('game').hidden)return;
@@ -318,12 +319,13 @@ function tick(){
  if(!stop)rem-=dt;
  const left=Math.max(0,rem),n=Math.ceil(left/1000);
  if(!S.o.sec&&!wait){
-  $('tm').hidden=true;if(plan.length&&live()&&!busy&&!running&&!stop){runPlan();return}
+  $('tm').hidden=true;if(plan.length&&live()&&!busy&&!running&&!stop){runPlan();return}if(done(stop,dt))return;
   const i=S.P.findIndex(p=>p.k==seat()),p=me();
   if(net&&!stop&&!busy&&i>=0&&!mine()&&!gone(S.P[i])&&seats[p.k]&&quietFor(p.k)>6e4+i*1500){seats[p.k]={...seats[p.k],away:true};seatSet(p.k,{away:true}).catch(()=>{});next(-1,`${p.name} è scollegato, si va avanti. `)}
   return}
  $('tm').firstChild.style.transform=`scaleX(${S.o.sec?left/secs()/1000:0})`;$('tm').lastChild.textContent=wait?'Aspetto che gli altri si ricolleghino':n;$('tm').className=n<=5?'low':'';
  if(plan.length&&live()&&!busy&&!running){runPlan();return}
+ if(done(stop,dt))return;
  if(stop||busy||running||rem>0)return;
  if(mine()){endTurn(true);return}
  /* telefono di chi gioca bloccato o scollegato: dopo qualche secondo il turno passa */
@@ -343,7 +345,7 @@ addEventListener('popstate',()=>{if($('game').hidden)return;hold();if($('fin').o
 $('wa').href='https://wa.me/?text='+encodeURIComponent('Si gioca a Consegne di mezzanotte! Apri il link, scrivi il nome e prendi una slitta: '+location.href.split('#')[0]);
 /* tutti quelli che aprono lo stesso indirizzo sono nella stessa stanza; vince la scrittura più recente */
 function webDb(){
- const room='consegne-mezzanotte/v7-'+(location.host+location.pathname).replace(/index\.html$/,'').replace(/[^a-zA-Z0-9]+/g,'-')+'/';
+ const room='consegne-mezzanotte/v8-'+(location.host+location.pathname).replace(/index\.html$/,'').replace(/[^a-zA-Z0-9]+/g,'-')+'/';
  const st={},subs=new Set(),cl=[];let top=0,away=0;
  const snap=(id,v)=>({id,exists:v!=null,data:()=>v==null?undefined:JSON.parse(JSON.stringify(v)),metadata:{fromCache:false,hasPendingWrites:false}});
  const newer=(a,b)=>!b||a.n>b.n||a.n==b.n&&a.w>b.w;
@@ -455,7 +457,9 @@ function begin(){
  /* a rotazione: un evento sul tempo, uno sulla neve, uno sul villaggio, tra quelli accesi */
  const o=fixo(cfg.o),all=pools(o,net),ks=Object.keys(all),bag={};
  const pick=k=>{if(!(bag[k]||[]).length)bag[k]=shuf([...all[k]]);return bag[k].pop()};
- let d=ks.length?['quiete']:Array(o.R).fill('quiete');while(d.length<o.R)d=d.concat(shuf([...ks]).map(pick));
+ let d=['quiete'];if(!ks.length)d=Array(o.R).fill('quiete');
+ if(o.ev==1&&ks.length)for(let i=1;i<o.R;i++)d.push(i%3==2?pick(rnd(ks)):'quiete');
+ while(d.length<o.R)d=d.concat(shuf([...ks]).map(pick));
  d=d.slice(0,o.R);if(o.fin)d[o.R-1]='finale';
  S={gid:newTok().slice(0,8),o,P:[],L:{},H:[],Q:[],M:[],D:null,calm:0,fx:null,r:0,R:o.R,deck:d,cur:0,act:4,over:false,msg:''};
  for(const{k,name}of list)S.P.push({name,k,c:START[k],pts:0,cargo:[],done:[0,0,0,0],stars:Math.ceil(o.lu*[6,6,6,6,6,4,3,2,2][list.length]),sets:0,rent:0});
@@ -508,7 +512,7 @@ async function runPlan(){
  for(const s of todo){if(!mine()||S.over)break;
   if(s.load!=null){if(!canLoad()||DEP.indexOf(me().c)!=s.load){ok=false;break}pickUp();await new Promise(r=>setTimeout(r,160))}
   else if(s.c!=me().c&&!await go(s.c)){ok=false;break}}
- running=false;if(!ok&&mine()&&!S.over){if($('fx').hidden)S.msg='Il piano è saltato: qualcosa è cambiato. Improvvisa!';draw()}
+ running=false;if(!ok&&mine()&&!S.over&&$('fx').hidden)S.msg='Il piano è saltato: qualcosa è cambiato. Continua tu.';draw();
 }
 /* palle di neve: ogni telefono scrive solo le sue */
 const snow={},hits={};
@@ -533,10 +537,10 @@ async function go(c){
  for(const s of d.p){const x=enter(s);draw();await new Promise(r=>setTimeout(r,160));if(x){whole=false;break}}
  busy=false;draw();commit();return whole;
 }
-function endTurn(late){
+function endTurn(late,calm){
  if(busy||running||S.over||!mine()||!late&&!live())return;
  if(star&&canLight()){me().stars--;S.L[me().c]=S.cur}
- star=true;next(-1,late===true?`Tempo scaduto per ${me().name}. `:'');
+ star=true;next(-1,late===true&&!calm?`Tempo scaduto per ${me().name}. `:'');
 }
 const quiet=()=>(S.o.va==1?2*S.P.length:0)+1+Math.floor(Math.random()*S.P.length);
 const out=p=>net&&!!(seats[p.k]&&seats[p.k].out),gone=p=>out(p)||net&&!!(seats[p.k]&&seats[p.k].away);
@@ -556,7 +560,7 @@ function next(leaver=-1,pre=''){
  S.act=acts();draw();commit();
 }
 const loadCost=()=>ev()=='aperti'?0:1;
-function pickUp(){mark();const t=DEP.indexOf(me().c);S.act-=loadCost();me().cargo.push(t);S.msg=`Caricato: ${TN[t]}.`;draw();commit()}
+function pickUp(){mark();const t=DEP.indexOf(me().c);S.act-=loadCost();me().cargo.push(t);S.msg='';draw();commit()}
 const canLoad=()=>live()&&DEP.includes(me().c)&&me().cargo.length<3&&S.act>=loadCost();
 /* la luminaria è gratis e si accende dove finisci il turno, se la casella è vuota */
 let star=true;
@@ -568,16 +572,21 @@ const canLight=()=>{const c=me().c;return me().stars>0&&mine()&&S.L[c]==null&&!D
  g+=`<path d="M300 380q50 24 100 0-50-22-100 0" fill="#c2d2e2"/><rect x="342" y="370" width="16" height="20" fill="#6b4226"/><path d="m350 304 24 30h-12l22 24h-14l20 22h-80l20-22h-14l22-24h-12z" fill="#1f7a4d"/><path d="m350 304 24 30h-12l22 24h-14l20 22h-40z" fill="#155c39"/><path d="m350 296 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#ffd166"/><g fill="#ff5470"><circle cx="340" cy="345" r="4"/><circle cx="363" cy="352" r="4"/><circle cx="345" cy="369" r="4"/></g>`;
  $('ground').innerHTML=g;
  $('vil').innerHTML=[[30,150,1],[110,160,.8],[400,150,1.1],[490,158,.9]].map(([x,y,s],i)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="6" y="24" width="50" height="40" fill="${['#8d2440','#a33a35','#7c1c3b','#a33a35'][i]}"/><path d="M0 28 31 0l31 28z" fill="#fff"/><rect x="16" y="36" width="12" height="13" fill="#ffd166"/><rect x="36" y="36" width="12" height="28" fill="#4d0f22"/></g>`).join('');}
+const hint=()=>{const p=me(),d=DEP.indexOf(p.c),w=p.cargo.map(t=>TN[t]);
+ if(S.act<1&&!canLoad())return'Azioni finite: il turno si chiude da solo.';
+ if(d>=0&&p.cargo.length<3&&S.H.some(h=>h.t==d)&&canLoad())return`Sei al magazzino: premi Carica per prendere un ${TN[d]}.`;
+ if(!w.length)return'Slitta vuota: vai a un magazzino, le caselle bordeaux.';
+ return'Consegna: vai a una delle case cerchiate in giallo.'};
 function house(h){const[x,y]=xy(h.c),v=worth(h);
- return`<g transform="translate(${x*100} ${y*100})"><path d="M14 90h78l-6 6H22z" fill="#b9cadb"/><rect x="16" y="38" width="68" height="53" rx="3" fill="#e98a5b"/><path d="M70 38h14v53H70z" fill="#c96b40"/><path d="M7 44 50 7l43 37-6 6-37-30-37 30z" fill="#fff" stroke="#9fb4c8" stroke-width="2"/><circle cx="44" cy="64" r="25" fill="#fff3d6"/>${use('t'+h.t,23,43,42)}<circle cx="81" cy="77" r="18" fill="#36101a"/><text x="81" y="86" text-anchor="middle" fill="${v!=h.v?'#ffd166':'#fff'}">${v}</text></g>`}
-const chips=()=>{const q=rule(ev()),c=(t,on)=>`<i class="${on?'on':''}">${t}</i>`;
- return c(q.act+' azioni',q.act!=S.o.act)+(S.o.sec?c(secs()+' s',q.t!=1):'')+(net&&snowy(S.o)?c(q.b?`${q.b} ${q.b==1?'palla':'palle'} (-${q.d} s)`:'0 palle',q.b!=S.o.b||q.d!=S.o.d):'')+(q.x?c(q.x,1):'')};
+ return`<g transform="translate(${x*100} ${y*100})"><path d="M14 90h78l-6 6H22z" fill="#b9cadb"/><rect x="16" y="38" width="68" height="53" rx="3" fill="#e98a5b"/><path d="M70 38h14v53H70z" fill="#c96b40"/><path d="M7 44 50 7l43 37-6 6-37-30-37 30z" fill="#fff" stroke="#9fb4c8" stroke-width="2"/><circle cx="44" cy="64" r="25" fill="#fff3d6"/>${glow.includes(h.t)?'<circle cx="44" cy="64" r="27" fill="none" stroke="#ffb400" stroke-width="9"/>':''}${use('t'+h.t,23,43,42)}<circle cx="81" cy="77" r="18" fill="#36101a"/><text x="81" y="86" text-anchor="middle" fill="${v!=h.v?'#ffd166':'#fff'}">${v}</text></g>`}
+let glow=[];
 function draw(){
  sync();
+ const eye=net?S.P.find(z=>z.k==seat()):me();glow=eye&&!S.over?eye.cargo:[];
  const p=me(),my=mine(),c=C(S.cur),mins=(S.R-S.r)*30,T=1440-(S.over?0:mins);
  $('clock').textContent=S.over?'24:00':Math.floor(T/60)+':'+String(T%60).padStart(2,'0');
  const nx=S.deck[S.r+1];
- $('ev').innerHTML=`<b>${EV[ev()][0]}</b><div class="ch">${chips()}</div><span>${nx?`Poi: ${EV[nx][0]}`:'Ultimo giro!'}</span>`;
+ $('ev').innerHTML=(ev()=='quiete'?`<b>Giro ${S.r+1} di ${S.R}</b><span>Regole normali</span>`:`<b class="sp">${EV[ev()][0]}</b><span class="w">${EV[ev()][1]}</span>`)+(nx&&nx!='quiete'?`<span class="nx">Prossimo giro: ${EV[nx][0]}</span>`:'');
  $('sc').className=S.P.length>4?'many':'';$('sc').style.gridTemplateColumns=S.P.length>4?`repeat(${Math.ceil(S.P.length/2)},minmax(0,1fr))`:'';
  $('sc').innerHTML=S.P.map((q,i)=>`<div class="${i==S.cur?'on':''}" style="--c:${C(i)}"><span>${esc(q.name)}</span><b>${q.pts}</b></div>`).join('');
  $('things').innerHTML=Object.entries(S.L).map(([k,o])=>{const[x,y]=xy(+k);return use('lu',x*100+18,y*100+16,64,64,C(o))}).join('')+S.H.map(house).join('')+S.Q.map(k=>{const[x,y]=xy(k);return use('qm',x*100+20,y*100+18,60)}).join('')
@@ -593,7 +602,7 @@ function draw(){
  $('cargo').innerHTML=[0,1,2].map(i=>p.cargo[i]!=null?`<i class="f" role="img" aria-label="${TN[p.cargo[i]]}">${ico('t'+p.cargo[i])}</i>`:'<i></i>').join('');
  $('set4').innerHTML=p.done.map((n,t)=>`<span>${ico('t'+t)}${n}</span>`).join('');
  $('car').hidden=net&&!my&&!S.over;if($('car').hidden)$('pips').innerHTML=p.cargo.map(t=>ico('t'+t)).join('')+(S.act==1?' 1 azione':` ${S.act} azioni`);
- $('msg').textContent=net&&note?note:S.msg;
+ $('msg').textContent=net&&note?note:S.msg||(live()&&!busy&&!running?hint():'');
  if(S.fx&&S.fx.id!==seen){seen=S.fx.id;const f=$('fx');f.children[0].textContent=S.fx.t;f.children[1].textContent=S.fx.d;f.hidden=true;$('bw').className='';void f.offsetWidth;f.hidden=false;$('bw').className='boom';clearTimeout(fxT);fxT=setTimeout(()=>{f.hidden=true;$('bw').className=''},2400)}
  const dt=DEP.indexOf(p.c);
  $('load').textContent=dt<0?'Carica al magazzino':p.cargo.length>2?'Slitta piena':`Carica ${TN[dt]} (${loadCost()?'1 azione':'gratis'})`;$('load').disabled=busy||!canLoad();
