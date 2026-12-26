@@ -286,7 +286,7 @@ function route(){
  const z=seats[seat()];
  if(G.phase=='play'&&S&&(z&&!z.out||watch)){
   if(!S.over&&!watch&&S.P.filter(p=>!out(p)).length<2&&S.P.some(p=>p.k==seat())&&$('game').hidden==false){end();return}
-  const was=$('game').hidden;$('set').hidden=true;$('game').hidden=false;
+  const was=$('game').hidden;if(was&&$('guide').open)$('guide').close();$('set').hidden=true;$('game').hidden=false;
   if(was){hold();heardAt.forEach((v,i)=>heardAt[i]=v||Date.now());$('sleds').innerHTML='';seen=S.fx&&S.fx.id;scrollTo(0,0)}
   if(!S.over&&$('fin').open)$('fin').close();
   draw();if(S.over)finish();
@@ -306,7 +306,7 @@ const live=()=>mine()&&ready&&!paused&&!S.over&&$('card').hidden;
 const alone=()=>net&&!S.P.some(p=>p.k!=seat()&&!gone(p)&&here(p.k));
 let round='',cardT=0;
 function sync(){const k=S.gid+S.r+'-'+S.cur;if(k===turn)return;sel=-1;turn=k;for(const h in hits)delete hits[h];
- const g=S.gid+S.r;if(g!==round&&!S.over){round=g;const q=$('card');q.children[0].textContent=`Giro ${S.r+1} di ${S.R}. ${EV[ev()][1]}`;q.children[1].textContent=EV[ev()][0];q.children[2].textContent=EV[ev()][3][0].toUpperCase()+EV[ev()][3].slice(1);q.hidden=true;clearTimeout(cardT);if(ev()!='quiete'){void q.offsetWidth;q.hidden=false;cardT=setTimeout(()=>{q.hidden=true;if(S&&!$('game').hidden)draw()},4500)}}
+ const g=S.gid+S.r;if(g!==round&&!S.over){round=g;const q=$('card');q.children[0].textContent=`Giro ${S.r+1} di ${S.R}. ${EV[ev()][1]}`;q.children[1].textContent=EV[ev()][0];q.children[2].textContent=EV[ev()][3][0].toUpperCase()+EV[ev()][3].slice(1);q.hidden=true;clearTimeout(cardT);if(ev()!='quiete'||S.r==0){if(S.r==0){const u=rule(ev());q.children[0].textContent=`Giro 1 di ${S.R}`;q.children[1].textContent='Si parte!';q.children[2].textContent=`${u.act} azioni${S.o.sec?`, ${secs()} secondi`:''}${u.b?`, ${u.b} ${u.b==1?'palla':'palle'} di neve`:''} a testa`}void q.offsetWidth;q.hidden=false;cardT=setTimeout(()=>{q.hidden=true;if(S&&!$('game').hidden)draw()},4500)}}
  rem=secs()*1000;ready=net;applyHits();if(net&&mine()&&!S.over)try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
 function setPause(by){paused=by;if(net)db.doc('live/pause').set({by}).catch(()=>{})}
 let idle=0;
@@ -675,7 +675,7 @@ $('new').onclick=()=>{$('fin').close();if(net){push('lobby');route()}else setup(
 const boot=d=>{
  let o=d&&d.cfg?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(o&&o.cfg){cfg={...cfg,...o.cfg};while(cfg.names.length<MAX)cfg.names.push('');S=o.S;if(S&&!S.Q){S.P.forEach((p,i)=>p.k=i);S.Q=[];S.M=[];S.D=null;S.fx=null;cfg.loc=true}if(S&&S.calm==null){S.calm=6;S.D=null}if(S&&!S.gid)S.gid='x';if(S&&!S.o)S.o=fixo({});cfg.o=fixo(cfg.o);LS=S}
- if(!cfg.guid)guide();
+ if(!(d&&d.play))guide();
  if(cfg.net||!o){goNet();return}
  setup();if(d&&d.play&&S)show();
 };
